@@ -25,6 +25,15 @@
               <a href="https://www.greenriver.edu/students/academics/areas-of-interest/program-maps/trades-industrial-tech-aviation-natural-resources/index.html"
                 target="_blank" rel="noopener noreferrer" class="main-button">Explore GRC Trades Programs</a>
       </div>
+      <h2 class="filter-heading">Filter by trade</h2>
+      <div id="main-button-container">
+        <button type="button" class="filter-button" id="filter-none">All Trades</button>
+        <button type="button" class="filter-button" id="filter-automotive">Automotive</button>
+        <button type="button" class="filter-button" id="filter-carpentry">Carpentry</button>
+        <button type="button" class="filter-button" id="filter-manufacturing">Manufacturing</button>
+        <button type="button" class="filter-button" id="filter-mechatronics">Mechatronics</button>
+        <button type="button" class="filter-button" id="filter-welding">Welding</button>
+      </div>
 
       <% if (jobs.length===0) { %>
         <p> No jobs are currently available. Check back later!</p>

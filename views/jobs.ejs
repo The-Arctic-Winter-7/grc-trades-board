@@ -54,7 +54,8 @@
             <tr>
               <td data-order="<%= job.expiration_date.toISOString() %>">
                 <p class="apply-by">
-                  <%= job.expiration_date.toLocaleDateString('en-US') %>
+                  <%= job.expiration_date.toLocaleDateString('en-US', { month: 'short' , day: 'numeric' ,
+                    year: 'numeric' }) %>
                 </p>
                 <a href="<%= job.application_url %>" target="_blank" rel="noopener noreferrer" class="main-button">Apply
                   Now</a>

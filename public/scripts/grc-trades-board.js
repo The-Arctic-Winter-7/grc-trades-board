@@ -17,7 +17,7 @@ let activeFilter = document.querySelector('.filter-button.active');
 // Also collects data-trade attribute from current button and applies the filter directly to datatable
 const handleClick = (e) => {
 
-    console.log($.fn.dataTable.isDataTable('.jobs-table'));
+    // Grabs initialized data table
     const table = $('.jobs-table').DataTable();
 
     // Stores value of the trade associated with current active filter
@@ -26,14 +26,18 @@ const handleClick = (e) => {
     // Adds active to current filter
     e.currentTarget.classList.add('active');
 
+    // Checks whether the active filter is not empty and is not the current filter
     if (activeFilter != null && activeFilter != e.currentTarget) {
+        // If the active filter is not the current filter, remove active from it
         activeFilter.classList.remove('active');
-        console.log('Removed active from: ', activeFilter.id);
     }
 
-    // Sets the active filter to the current filter
+    // Sets the active filter to the current filter if different
     activeFilter = e.currentTarget;
 
+    // Searches for records on data table that match current data-trade value
+    // The fourth column is checked since it's the one holding the data for a given record's trade
+    // .draw() redraws the table dynamically based on this search
     table.column(3).search(trade).draw();
 }
 
@@ -42,22 +46,24 @@ filterButtons.forEach(node => {
     node.addEventListener('click', handleClick)
 });
 
-document.getElementById('filter-welding').addEventListener('click', () => {
-    table.col
-});
-
 // Validates the form data submitted
 function validateForm() {
+
+    // Stores boolean to check for validity. True by default.
     let isValid = true;
 
+    // Loops through each element of the fields array and grabs id and error messages
     fields.forEach(function (field) {
         const input = document.getElementById(field.id);
         const error = document.getElementById(field.id + 'Error');
         const value = input.value.trim();
 
+        // Sets error content to an empty string if it was populated beforehand
         error.textContent = '';
 
         // Checks if required fields are empty or not
+        // If they are, populate error with the current field's error message and set isValid to false
+        // If checks pass, the URL has an additional layer of validation to check for the correct protocol
         if (value === '') {
             error.textContent = field.message;
             isValid = false;
@@ -69,14 +75,20 @@ function validateForm() {
         }
     });
 
+    // If valid, form submits. If not, form does not submit
     return isValid;
 }
 
-// Loops through each field and removes error messages if correct data is submitted
+// Loops through each field and removes error messages if input data is modified
+// If the data is still incorrect, the error message is diaplyed again on submit, handled by the validateForm function once again
 fields.forEach(function (field) {
+
+    // Stores the id of the current element
     const input = document.getElementById(field.id);
 
+    // Checks to see if HTML element exists to prevent exceptions
     if (input) {
+        // When user modifies input, removes error message
         input.addEventListener('input', function () {
             document.getElementById(field.id + 'Error').textContent = '';
         });

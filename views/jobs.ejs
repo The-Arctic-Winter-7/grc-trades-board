@@ -37,54 +37,50 @@
         <button type="button" class="filter-button" id="filter-welding" data-trade="Welding">Welding</button>
       </div>
 
-      <% if (jobs.length===0) { %>
-        <p> No jobs are currently available. Check back later!</p>
-        <% } else { %>
-          <table class="jobs-table">
-            <thead>
-              <tr>
-                <th>Apply By</th>
-                <th>Job Title</th>
-                <th>Company</th>
-                <th>Trade Area</th>
-                <th>Location</th>
-                <th>Job Type</th>
-                <th>Hours</th>
-              </tr>
-            </thead>
-            <tbody>
-              <% jobs.forEach(job=> { %>
-                <tr>
-                  <td data-order="<%= job.expiration_date.toISOString() %>">
-                    <p class="apply-by">
-                      <%= job.expiration_date.toLocaleDateString('en-US') %>
-                    </p>
-                    <a href="<%= job.application_url %>" target="_blank" rel="noopener noreferrer"
-                      class="main-button">Apply Now</a>
-                  </td>
-                  <td>
-                    <%= job.job_title %>
-                  </td>
-                  <td>
-                    <%= job.company_name %>
-                  </td>
-                  <td>
-                    <%= job.trade_area %>
-                  </td>
-                  <td>
-                    <%= job.location %>
-                  </td>
-                  <td>
-                    <%= job.listing_type %>
-                  </td>
-                  <td>
-                    <%= job.job_type ? job.job_type : 'Not specified' %>
-                  </td>
-                </tr>
-                <% }) %>
-            </tbody>
-          </table>
-          <% } %>
+      <table class="jobs-table">
+        <thead>
+          <tr>
+            <th>Apply By</th>
+            <th>Job Title</th>
+            <th>Company</th>
+            <th>Trade Area</th>
+            <th>Location</th>
+            <th>Job Type</th>
+            <th>Hours</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% jobs.forEach(job=> { %>
+            <tr>
+              <td data-order="<%= job.expiration_date.toISOString() %>">
+                <p class="apply-by">
+                  <%= job.expiration_date.toLocaleDateString('en-US') %>
+                </p>
+                <a href="<%= job.application_url %>" target="_blank" rel="noopener noreferrer" class="main-button">Apply
+                  Now</a>
+              </td>
+              <td>
+                <%= job.job_title %>
+              </td>
+              <td>
+                <%= job.company_name %>
+              </td>
+              <td>
+                <%= job.trade_area %>
+              </td>
+              <td>
+                <%= job.location %>
+              </td>
+              <td>
+                <%= job.listing_type %>
+              </td>
+              <td>
+                <%= job.job_type ? job.job_type : 'Not specified' %>
+              </td>
+            </tr>
+            <% }) %>
+        </tbody>
+      </table>
     </div>
 
 
@@ -104,6 +100,16 @@
             }
           },
           "order": [[0, 'asc']], // Sorts by expiration date by default; first to expire is first
+          language: {
+            emptyTable: 'No available jobs at this moment. Check back later!',
+            zeroRecords: 'No available job listings match your search criteria. Try adjusting your search or selecting a different trade.',
+            search: 'Search Jobs:',
+            searchPlaceholder: 'Job Title, Company...',
+            info: 'Listing _START_ to _END_ of _TOTAL_ available jobs',
+            infoEmpty: 'Listing 0 available jobs',
+            infoFiltered: '(filtered from _MAX_ total available jobs)',
+            lengthMenu: 'List _MENU_ available jobs per page'
+          }
         });
       });
     </script>

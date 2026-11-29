@@ -314,6 +314,7 @@ header {
 /* Header row: no heavy vertical lines */
 #main table.jobs-table thead th {
     background-color: var(--primary-color);
+    transition: background-color 0.2s ease;
     color: var(--secondary-color);
     padding: 14px 16px;
     font-size: 0.85rem;
@@ -322,6 +323,10 @@ header {
     text-align: left;
     border: none;
     border-bottom: 3px solid rgba(0, 0, 0, 0.12);
+}
+
+#main table.jobs-table thead th:hover {
+    background-color: var(--primary-color-hover);
 }
 
 /* Body rows: only soft lines between rows */
@@ -355,6 +360,35 @@ header {
     padding: 8px 14px;
     font-size: 0.85rem;
     white-space: nowrap;
+}
+
+/* Disables default sorting indicators */
+#main table.dataTable thead th::before,
+#main table.dataTable thead th::after {
+    content: none
+}
+
+/* Implements new sorting indicators */
+#main table.dataTable thead th.sorting {
+    background-image: url('/images/arrow-up-down.svg');
+}
+
+#main table.dataTable thead th.sorting_asc {
+    background-image: url('/images/arrow-up.svg');
+}
+
+#main table.dataTable thead th.sorting_desc {
+    background-image: url('/images/arrow-down.svg');
+}
+
+/* Aligns and transforms svg images to the right */
+#main table.dataTable thead th.sorting,
+#main table.dataTable thead th.sorting_asc,
+#main table.dataTable thead th.sorting_desc {
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 20px 20px;
+    padding-right: 36px;
 }
 
 /*--DataTables controls (search, entries, pagination)--*/
@@ -409,7 +443,7 @@ header {
 }
 
 .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
-    background: var(--tertiary-color-hover) !important;
+    background: var(--primary-color-hover) !important;
     color: var(--primary-color) !important;
     border: 1px solid var(--border-color);
 }

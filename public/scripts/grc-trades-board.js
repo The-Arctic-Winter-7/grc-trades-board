@@ -13,23 +13,37 @@ const fields = [
 let filterButtons = Array.from(document.querySelectorAll('.filter-button'));
 let activeFilter = document.querySelector('.filter-button.active');
 
+// When a filter button is clicked, search for current active button and remove active, then set new filter to active
+// Also collects data-trade attribute from current button and applies the filter directly to datatable
 const handleClick = (e) => {
-    console.log('Previous filter: ', activeFilter?.id);
-    console.log('Selected filter: ', e.currentTarget.id);
 
+    console.log($.fn.dataTable.isDataTable('.jobs-table'));
+    const table = $('.jobs-table').DataTable();
+
+    // Stores value of the trade associated with current active filter
+    const trade = e.currentTarget.dataset.trade;
+
+    // Adds active to current filter
     e.currentTarget.classList.add('active');
 
     if (activeFilter != null && activeFilter != e.currentTarget) {
         activeFilter.classList.remove('active');
         console.log('Removed active from: ', activeFilter.id);
     }
-    
+
+    // Sets the active filter to the current filter
     activeFilter = e.currentTarget;
+
+    table.column(3).search(trade).draw();
 }
 
 // Loops through all filter buttons with a listener and calls handleClick
 filterButtons.forEach(node => {
     node.addEventListener('click', handleClick)
+});
+
+document.getElementById('filter-welding').addEventListener('click', () => {
+    table.col
 });
 
 // Validates the form data submitted

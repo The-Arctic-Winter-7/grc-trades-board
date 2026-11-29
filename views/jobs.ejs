@@ -27,12 +27,14 @@
       </div>
       <h2 class="filter-heading">Filter by trade</h2>
       <div id="main-button-container">
-        <button type="button" class="filter-button active" id="filter-none">All Trades</button>
-        <button type="button" class="filter-button" id="filter-automotive">Automotive</button>
-        <button type="button" class="filter-button" id="filter-carpentry">Carpentry</button>
-        <button type="button" class="filter-button" id="filter-manufacturing">Manufacturing</button>
-        <button type="button" class="filter-button" id="filter-mechatronics">Mechatronics</button>
-        <button type="button" class="filter-button" id="filter-welding">Welding</button>
+        <button type="button" class="filter-button active" id="filter-none" data-trade="">All Trades</button>
+        <button type="button" class="filter-button" id="filter-automotive" data-trade="Automotive">Automotive</button>
+        <button type="button" class="filter-button" id="filter-carpentry" data-trade="Carpentry">Carpentry</button>
+        <button type="button" class="filter-button" id="filter-manufacturing"
+          data-trade="Manufacturing">Manufacturing</button>
+        <button type="button" class="filter-button" id="filter-mechatronics"
+          data-trade="Mechatronics">Mechatronics</button>
+        <button type="button" class="filter-button" id="filter-welding" data-trade="Welding">Welding</button>
       </div>
 
       <% if (jobs.length===0) { %>
@@ -85,7 +87,6 @@
           <% } %>
     </div>
 
-    <script src="scripts/grc-trades-board.js"></script>
 
     <!-- JQuery CDN-->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -106,6 +107,7 @@
         });
       });
     </script>
+    <script src="scripts/grc-trades-board.js"></script>
 </body>
 
 </html>

@@ -159,13 +159,8 @@ header {
     transform: translateY(-1px);
 }
 
-.filter-button:active {
-    background-color: var(--primary-color-onclick);
-}
-
-.filter-button:focus {
+.filter-button.active {
     background-color: var(--primary-color-hover);
-    text-decoration: none;
 }
 
 /*--Navigation Bar--*/

@@ -9,6 +9,29 @@ const fields = [
     { id: 'applicationUrl', message: 'Please enter an application URL.' }
 ];
 
+// An array that holds all elements of all filter buttons
+let filterButtons = Array.from(document.querySelectorAll('.filter-button'));
+let activeFilter = document.querySelector('.filter-button.active');
+
+const handleClick = (e) => {
+    console.log('Previous filter: ', activeFilter?.id);
+    console.log('Selected filter: ', e.currentTarget.id);
+
+    e.currentTarget.classList.add('active');
+
+    if (activeFilter != null && activeFilter != e.currentTarget) {
+        activeFilter.classList.remove('active');
+        console.log('Removed active from: ', activeFilter.id);
+    }
+    
+    activeFilter = e.currentTarget;
+}
+
+// Loops through all filter buttons with a listener and calls handleClick
+filterButtons.forEach(node => {
+    node.addEventListener('click', handleClick)
+});
+
 // Validates the form data submitted
 function validateForm() {
     let isValid = true;

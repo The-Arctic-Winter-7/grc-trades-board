@@ -20,7 +20,7 @@
       <!-- JavaScript parses date strings as UTC midnight, so we have to append a time to force Javascript to parse to the local time zone rather than UTC -->
       <p><strong>Expiration Date</strong>: <%= new Date(job.expirationDate + 'T00:00:00').toLocaleDateString('en-US') %></p>
       <p><strong>Application URL</strong>: <%= job.applicationUrl %></p>
-      <div id="main-button-container">
+      <div class="main-button-container">
         <a href="/add-job" class="main-button">Add another job</a>
         <a href="/jobs" class="main-button">Browse jobs</a>
         <a href="/" class="main-button">Back home</a>

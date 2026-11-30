@@ -13,7 +13,7 @@
     <div id="main">
       <h1>Trades Job Board</h1>
       <p>Find jobs in Welding, Automotive, Manufacturing, Carpentry, and Mechatronics.</p>
-      <div id="main-button-container">
+      <div class="main-button-container">
         <% if (isAdmin) { %>
           <a href="/add-job" class="main-button">Add a Job</a>
           <a href="/student-resources" class="main-button">Student Resources</a>
@@ -26,7 +26,7 @@
                 target="_blank" rel="noopener noreferrer" class="main-button">Explore GRC Trades Programs</a>
       </div>
       <h2 class="filter-heading">Filter by trade</h2>
-      <div id="main-button-container">
+      <div class="main-button-container">
         <button type="button" class="filter-button active" id="filter-none" data-trade="">All Trades</button>
         <button type="button" class="filter-button" id="filter-automotive" data-trade="Automotive">Automotive</button>
         <button type="button" class="filter-button" id="filter-carpentry" data-trade="Carpentry">Carpentry</button>
@@ -100,7 +100,6 @@
               display: $.fn.DataTable.Responsive.display.childRowImmediate
             }
           },
-          "order": [[0, 'asc']], // Sorts by expiration date by default; first to expire is first
           language: {
             emptyTable: 'No available jobs at this moment. Check back later!',
             zeroRecords: 'No available job listings match your search criteria. Try adjusting your search or selecting a different trade.',

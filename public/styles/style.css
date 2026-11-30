@@ -109,7 +109,7 @@ header {
     max-width: 100%;
 }
 
-#main-button-container {
+.main-button-container {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;

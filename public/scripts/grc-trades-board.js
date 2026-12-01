@@ -72,6 +72,18 @@ function validateForm() {
                 error.textContent = 'URL must start with http:// or https://';
                 isValid = false;
             }
+        } else if (field.id === 'expirationDate') {
+            // Builds today's date as YYYY-MM-DD in the user's local time
+            const now = new Date();
+            const today = now.getFullYear() + '-' +
+                String(now.getMonth() + 1).padStart(2, '0') + '-' +
+                String(now.getDate()).padStart(2, '0');
+
+            // Date inputs return YYYY-MM-DD, so strings compare correctly
+            if (value < today) {
+                error.textContent = 'Expiration date cannot be before today.';
+                isValid = false;
+            }
         }
     });
 

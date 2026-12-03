@@ -3,117 +3,119 @@
 
 <head>
   <%- include('partials/head',{title: 'Trades Job Board' })%>
-    <!-- DataTables CSS CDN -->
-    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
-    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.css">
+  <!-- DataTables CSS CDN -->
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+  <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.css">
+  <link href="https://cdn.datatables.net/fixedheader/3.4.0/css/fixedHeader.dataTables.min.css" rel="stylesheet">
 </head>
 
 <body>
   <%- include('partials/nav', { heading: 'Trades Board' })%>
-    <div id="main">
-      <h1>Trades Job Board</h1>
-      <p>Find jobs in Welding, Automotive, Manufacturing, Carpentry, and Mechatronics.</p>
-      <div class="main-button-container">
-        <% if (isAdmin) { %>
-          <a href="/add-job" class="main-button">Add a Job</a>
-          <a href="/student-resources" class="main-button">Student Resources</a>
-          <a href="/logout" class="main-button">Logout</a>
-          <% } else { %>
-            <a href="/login" class="main-button">Login</a>
-            <a href="/student-resources" class="main-button">Student Resources</a>
-            <% } %>
-              <a href="https://www.greenriver.edu/students/academics/areas-of-interest/program-maps/trades-industrial-tech-aviation-natural-resources/index.html"
-                target="_blank" rel="noopener noreferrer" class="main-button">Explore GRC Trades Programs</a>
-      </div>
-      <h2 class="filter-heading">Filter by trade</h2>
-      <div class="main-button-container">
-        <button type="button" class="filter-button active" id="filter-none" data-trade="">All Trades</button>
-        <button type="button" class="filter-button" id="filter-automotive" data-trade="Automotive">Automotive</button>
-        <button type="button" class="filter-button" id="filter-carpentry" data-trade="Carpentry">Carpentry</button>
-        <button type="button" class="filter-button" id="filter-manufacturing"
-          data-trade="Manufacturing">Manufacturing</button>
-        <button type="button" class="filter-button" id="filter-mechatronics"
-          data-trade="Mechatronics">Mechatronics</button>
-        <button type="button" class="filter-button" id="filter-welding" data-trade="Welding">Welding</button>
-      </div>
-
-      <table class="jobs-table">
-        <thead>
-          <tr>
-            <th>Apply By</th>
-            <th>Job Title</th>
-            <th>Company</th>
-            <th>Trade Area</th>
-            <th>Location</th>
-            <th>Job Type</th>
-            <th>Hours</th>
-          </tr>
-        </thead>
-        <tbody>
-          <% jobs.forEach(job=> { %>
-            <tr>
-              <td data-order="<%= job.expiration_date.toISOString() %>">
-                <p class="apply-by">
-                  <%= job.expiration_date.toLocaleDateString('en-US', { month: 'short' , day: 'numeric' ,
-                    year: 'numeric' }) %>
-                </p>
-                <a href="<%= job.application_url %>" target="_blank" rel="noopener noreferrer" class="main-button">Apply
-                  Now</a>
-              </td>
-              <td>
-                <%= job.job_title %>
-              </td>
-              <td>
-                <%= job.company_name %>
-              </td>
-              <td>
-                <%= job.trade_area %>
-              </td>
-              <td>
-                <%= job.location %>
-              </td>
-              <td>
-                <%= job.listing_type %>
-              </td>
-              <td>
-                <%= job.job_type ? job.job_type : 'Not specified' %>
-              </td>
-            </tr>
-            <% }) %>
-        </tbody>
-      </table>
+  <div id="main">
+    <h1>Trades Job Board</h1>
+    <p>Find jobs in Welding, Automotive, Manufacturing, Carpentry, and Mechatronics.</p>
+    <div class="main-button-container">
+      <% if (isAdmin) { %>
+      <a href="/add-job" class="main-button">Add a Job</a>
+      <a href="/student-resources" class="main-button">Student Resources</a>
+      <a href="/logout" class="main-button">Logout</a>
+      <% } else { %>
+      <a href="/login" class="main-button">Login</a>
+      <a href="/student-resources" class="main-button">Student Resources</a>
+      <% } %>
+      <a href="https://www.greenriver.edu/students/academics/areas-of-interest/program-maps/trades-industrial-tech-aviation-natural-resources/index.html" target="_blank" rel="noopener noreferrer" class="main-button">Explore GRC Trades Programs</a>
+    </div>
+    <h2 class="filter-heading">Filter by trade</h2>
+    <div class="main-button-container">
+      <button type="button" class="filter-button active" id="filter-none" data-trade="">All Trades</button>
+      <button type="button" class="filter-button" id="filter-automotive" data-trade="Automotive">Automotive</button>
+      <button type="button" class="filter-button" id="filter-carpentry" data-trade="Carpentry">Carpentry</button>
+      <button type="button" class="filter-button" id="filter-manufacturing" data-trade="Manufacturing">Manufacturing</button>
+      <button type="button" class="filter-button" id="filter-mechatronics" data-trade="Mechatronics">Mechatronics</button>
+      <button type="button" class="filter-button" id="filter-welding" data-trade="Welding">Welding</button>
     </div>
 
+    <table class="jobs-table">
+      <thead>
+        <tr>
+          <th>Apply By</th>
+          <th>Job Title</th>
+          <th>Company</th>
+          <th>Trade Area</th>
+          <th>Location</th>
+          <th>Job Type</th>
+          <th>Hours</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% jobs.forEach(job=> { %>
+        <tr>
+          <td data-order="<%= job.expiration_date.toISOString() %>">
+            <p class="apply-by">
+              <%= job.expiration_date.toLocaleDateString('en-US', { month: 'short' , day: 'numeric' ,
+                    year: 'numeric' }) %>
+            </p>
+            <a href="<%= job.application_url %>" target="_blank" rel="noopener noreferrer" class="main-button">Apply
+              Now</a>
+          </td>
+          <td>
+            <%= job.job_title %>
+          </td>
+          <td>
+            <%= job.company_name %>
+          </td>
+          <td>
+            <%= job.trade_area %>
+          </td>
+          <td>
+            <%= job.location %>
+          </td>
+          <td>
+            <%= job.listing_type %>
+          </td>
+          <td>
+            <%= job.job_type ? job.job_type : 'Not specified' %>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
 
-    <!-- JQuery CDN-->
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <!-- DataTables JS CDN -->
-    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-    <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
 
-    <!-- Initialize DataTables -->
-    <script>
-      $(document).ready(function () {
-        $('.jobs-table').DataTable({
-          responsive: {
-            details: {
-              display: $.fn.DataTable.Responsive.display.childRowImmediate
-            }
-          },
-          language: {
-            emptyTable: 'No available jobs at this moment. Check back later!',
-            zeroRecords: 'No available job listings match your search criteria. Try adjusting your search or selecting a different trade.',
-            search: 'Search Jobs:',
-            searchPlaceholder: 'Job Title, Company...',
-            info: 'Listing _START_ to _END_ of _TOTAL_ available jobs',
-            infoEmpty: 'Listing 0 available jobs',
-            infoFiltered: '(filtered from _MAX_ total available jobs)',
-            lengthMenu: 'List _MENU_ available jobs per page'
+  <!-- JQuery CDN-->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <!-- DataTables JS CDN -->
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+  <script src="https://cdn.datatables.net/fixedheader/3.4.0/js/dataTables.fixedHeader.min.js"></script>
+
+
+  <!-- Initialize DataTables -->
+  <script>
+    $(document).ready(function() {
+      $('.jobs-table').DataTable({
+        fixedHeader: true,
+        responsive: {
+          details: {
+            display: $.fn.DataTable.Responsive.display.childRowImmediate
           }
-        });
+        },
+        language: {
+          emptyTable: 'No available jobs at this moment. Check back later!',
+          zeroRecords: 'No available job listings match your search criteria. Try adjusting your search or selecting a different trade.',
+          search: 'Search Jobs:',
+          searchPlaceholder: 'Job Title, Company...',
+          info: 'Listing _START_ to _END_ of _TOTAL_ available jobs',
+          infoEmpty: 'Listing 0 available jobs',
+          infoFiltered: '(filtered from _MAX_ total available jobs)',
+          lengthMenu: 'List _MENU_ available jobs per page'
+        }
       });
-    </script>
-    <script src="scripts/grc-trades-board.js"></script>
+    });
+  </script>
+  <script src="scripts/grc-trades-board.js"></script>
 </body>
 
 </html>

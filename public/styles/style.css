@@ -318,7 +318,6 @@ table.fixedHeader-locked thead th {
     background-color: var(--primary-color);
     transition: background-color 0.2s ease;
     color: var(--secondary-color);
-    padding: 14px 16px;
     font-size: 0.85rem;
     font-weight: bold;
     letter-spacing: 0.4px;
@@ -367,44 +366,38 @@ table.fixedHeader-locked thead th:hover {
 }
 
 /* Disables default sorting indicators */
-#main table.dataTable thead th::before,
-#main table.dataTable thead th::after,
-table.fixedHeader-floating thead th::before,
-table.fixedHeader-locked thead th::before,
-table.fixedHeader-floating thead th::after,
-table.fixedHeader-locked thead th::after {
-    content: none;
+table.dataTable.jobs-table thead th:is(
+    .sorting,
+    .sorting_asc,
+    .sorting_desc
+)::before,
+table.dataTable.jobs-table thead th:is(
+    .sorting,
+    .sorting_asc,
+    .sorting_desc
+)::after {
+    display: none;
 }
 
 /* Implements new sorting indicators */
-#main table.dataTable thead th.sorting,
-table.fixedHeader-floating thead th.sorting,
-table.fixedHeader-locked thead th.sorting {
+table.dataTable.jobs-table thead th:is(.sorting) {
     background-image: url('/images/arrow-up-down.svg');
 }
 
-#main table.dataTable thead th.sorting_asc,
-table.fixedHeader-floating thead th.sorting_asc,
-table.fixedHeader-locked thead th.sorting_asc {
+table.dataTable.jobs-table thead th:is(.sorting_asc) {
     background-image: url('/images/arrow-up.svg');
 }
 
-#main table.dataTable thead th.sorting_desc,
-table.fixedHeader-floating thead th.sorting_desc,
-table.fixedHeader-locked thead th.sorting_desc {
+table.dataTable.jobs-table thead th:is(.sorting_desc) {
     background-image: url('/images/arrow-down.svg');
 }
 
 /* Aligns and transforms svg images to the right */
-#main table.dataTable thead th.sorting,
-#main table.dataTable thead th.sorting_asc,
-#main table.dataTable thead th.sorting_desc,
-table.fixedHeader-floating thead th.sorting,
-table.fixedHeader-locked thead th.sorting,
-table.fixedHeader-floating thead th.sorting_asc,
-table.fixedHeader-locked thead th.sorting_asc,
-table.fixedHeader-floating thead th.sorting_desc,
-table.fixedHeader-locked thead th.sorting_desc {
+table.dataTable.jobs-table thead th:is(
+    .sorting,
+    .sorting_asc,
+    .sorting_desc
+) {
     background-repeat: no-repeat;
     background-position: right 8px center;
     background-size: 20px 20px;

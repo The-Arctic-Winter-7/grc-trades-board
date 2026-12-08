@@ -19,10 +19,8 @@
       <a href="/add-job" class="main-button">Add a Job</a>
       <a href="/student-resources" class="main-button">Student Resources</a>
       <a href="/logout" class="main-button">Logout</a>
-      <% } else { %>
-      <a href="/login" class="main-button">Login</a>
-      <a href="/student-resources" class="main-button">Student Resources</a>
       <% } %>
+      <a href="/student-resources" class="main-button">Student Resources</a>
       <a href="https://www.greenriver.edu/students/academics/areas-of-interest/program-maps/trades-industrial-tech-aviation-natural-resources/index.html" target="_blank" rel="noopener noreferrer" class="main-button">Explore GRC Trades Programs</a>
     </div>
     <h2 class="filter-heading">Filter by trade</h2>
@@ -48,12 +46,15 @@
         </tr>
       </thead>
       <tbody>
-        <% jobs.forEach(job=> { %>
+        <% jobs.forEach(job => { %>
+        <% const diffDays = Math.ceil((new Date(job.expiration_date) - new Date()) / 8640000000); %>
         <tr>
           <td data-order="<%= job.expiration_date.toISOString() %>">
             <p class="apply-by">
-              <%= job.expiration_date.toLocaleDateString('en-US', { month: 'short' , day: 'numeric' ,
-                    year: 'numeric' }) %>
+              <%= job.expiration_date.toLocaleDateString('en-US', { month: 'short' , day: 'numeric', year: 'numeric' }) %>
+              <% if (diffDays >= 0 && diffDays >= 5) { %>      
+              <span class="closing-soon-badge">Closing Soon</span>
+              <% } %>
             </p>
             <a href="<%= job.application_url %>" target="_blank" rel="noopener noreferrer" class="main-button">Apply
               Now</a>
@@ -82,6 +83,16 @@
     </table>
   </div>
 
+  <footer class ="site-footer">
+    <div class=""footer-container">
+      <span>&copy: <%= new Date().getFullYear() %> Green River College Trades Board</span>
+      <% if(isAdmin){ %>
+      <a href="/logout" class="footer-link">Logout</a>
+      <%} else { %>
+      <a href="/login" class="footer-link">Admin Login</a
+      <% }%>
+    </div>
+  </footer>
 
   <!-- JQuery CDN-->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>

@@ -119,7 +119,7 @@ app.get('/student-resources', (req, res) => {
 // Add a Job Form Route
 app.get('/add-job', requireAdmin, async (req, res) => {
     try{
-        const [trades]= await pool.query('SELECT id, name FROM trades ORDER BY name ASC');
+        const [trades]= await pool.query('SELECT id, name FROM trades ORDER BY post_date ASC');
         res.render('add-job',{ trades });
     } catch (err) {
         console.error('Error fetching trades: ', err);

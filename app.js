@@ -95,7 +95,7 @@ app.get('/logout', (req, res) => {
 app.get('/', async (req, res) => {
     try {
         //selects only active jobs and orders them by newest first
-        const sql = 'SELECT * FROM jobs WHERE expiration_date >= CURDATE() ORDER BY post_date DESC';
+        const sql = 'SELECT * FROM jobs WHERE expiration_date >= CURDATE() ORDER BY timestamp DESC';
 
         const [jobs] = await pool.query(sql);
 
@@ -119,7 +119,7 @@ app.get('/student-resources', (req, res) => {
 // Add a Job Form Route
 app.get('/add-job', requireAdmin, async (req, res) => {
     try{
-        const [trades]= await pool.query('SELECT id, name FROM trades ORDER BY post_date ASC');
+        const [trades]= await pool.query('SELECT id, name FROM trades');
         res.render('add-job',{ trades });
     } catch (err) {
         console.error('Error fetching trades: ', err);

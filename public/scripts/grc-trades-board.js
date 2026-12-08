@@ -46,6 +46,27 @@ filterButtons.forEach(node => {
     node.addEventListener('click', handleClick)
 });
 
+// Animations each row of the DataTable in a cascading, sequential manner, staggered 50 ms between each other.
+function animateTableRows(rows) {
+    rows.forEach((row, index) => {
+        const childRow = row.nextElementSibling;
+        row.style.animationDelay = `${Math.min(index * 50, 500)}ms`; // Caps animation delay for long lists
+        row.classList.add('row-enter'); // Points to a class name used in CSS that contains visual logic of animation
+        if (childRow && childRow.classList.contains('child')) {
+            childRow.style.animationDelay = row.style.animationDelay; // Caps animation delay for long lists
+            console.log(index, childRow, childRow.style.animationDelay);
+        }
+        row.addEventListener('animationend', () => {
+            row.classList.remove('row-enter'); // When animation ends, removes the class name from table row to prevent animation looping
+            row.style.animationDelay = '';
+            if (childRow && childRow.classList.contains('child')) {
+                childRow.style.animationDelay = 'row.style.animationDelay';
+            }
+        },
+            { once: true });
+    });
+}
+
 // Validates the form data submitted
 function validateForm() {
 

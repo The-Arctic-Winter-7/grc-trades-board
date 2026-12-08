@@ -529,6 +529,37 @@ table.dataTable.jobs-table thead th:is(
     }
 }
 
+/*--Jobs Table Animation--*/
+@keyframes rowAnim {
+    0% {
+        opacity: 0;
+        transform: translateY(12px) scale(0.9);
+    }
+
+    70% {
+        opacity: 1;
+        transform: translateY(-2px) scale(1.01);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.jobs-table tbody tr.row-enter, 
+.jobs-table tbody tr.row-enter + tr.child {
+    animation: rowAnim 400ms ease-out both;
+}
+
+/*--Animation does not play if client has reduced motion active for accessibility--*/
+@media (prefers-reduced-motion: reduce) {
+    .jobs-table tbody tr.row-enter,
+    .jobs-table tbody tr.row-enter + tr.child {
+        animation: none;
+    }
+}
+
 /*--Compact Green Footer--*/
 .site-footer {
     background-color: var(--primary-color);

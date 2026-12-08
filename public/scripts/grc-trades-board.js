@@ -54,7 +54,6 @@ function animateTableRows(rows) {
         row.classList.add('row-enter'); // Points to a class name used in CSS that contains visual logic of animation
         if (childRow && childRow.classList.contains('child')) {
             childRow.style.animationDelay = row.style.animationDelay; // Caps animation delay for long lists
-            console.log(index, childRow, childRow.style.animationDelay);
         }
         row.addEventListener('animationend', () => {
             row.classList.remove('row-enter'); // When animation ends, removes the class name from table row to prevent animation looping

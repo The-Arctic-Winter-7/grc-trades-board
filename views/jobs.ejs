@@ -131,12 +131,16 @@
           },
           // This is the animation logic for each table row
           initComplete: function () {
-            
-            const rows = this.api()
-              .rows({ page: 'current' })
-              .nodes()
-              .toArray();
-            animateTableRows(rows);
+            const api = this.api();
+
+            // Defers animation until DataTables Responsive finishes generating the shown child rows
+            setTimeout(() => {
+              const rows = api
+                .rows({ page: 'current' })
+                .nodes()
+                .toArray();
+              animateTableRows(rows);
+            }, 0);
           }
         });
       });

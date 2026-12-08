@@ -70,6 +70,20 @@ p {
     font-weight: 700;
 }
 
+.closing-soon-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 7px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 999px;
+    background-color: #fff3cd;
+    color: #854d0e;
+    border: 1px solid #f59e0b;
+    vertical-align: middle;
+}
+
 header {
     position: relative;
     top: 0;
@@ -322,6 +336,7 @@ table.fixedHeader-locked thead th {
     font-weight: bold;
     letter-spacing: 0.4px;
     text-align: left;
+    white-space: nowrap;
     border: none;
     border-bottom: 3px solid rgba(0, 0, 0, 0.12);
 }
